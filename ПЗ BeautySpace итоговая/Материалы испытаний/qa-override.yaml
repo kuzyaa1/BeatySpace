@@ -1,0 +1,9 @@
+services:
+  sqlserver:
+    image: beautyspace-sqlserver
+  db-init:
+    image: beautyspace-db-init
+  analytics:
+    image: beautyspace-analytics
+  web:
+    image: beautyspace-web

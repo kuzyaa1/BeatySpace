@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram name="Микросервисная архитектура BeautySpace" id="microservices.png">
+    <mxGraphModel dx="1420" dy="760" grid="1" gridSize="10" page="1" pageWidth="1420" pageHeight="760">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" value="JSON" edge="1" parent="1" source="web" target="core" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="Ключ сервиса" edge="1" parent="1" source="core" target="analytics" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="T-SQL" edge="1" parent="1" source="core" target="sql" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="Копии" edge="1" parent="1" source="core" target="files" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="web" value="Веб приложение&#10;Vue 3 и Vite&#10;Кабинеты пяти ролей" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="30" y="190" width="295" height="165" />
+        </mxCell>
+        <mxCell id="core" value="Ядро BeautySpace.Api&#10;ASP.NET Core и EF Core&#10;RBAC и операции салона&#10;HTTP 5187" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="520" y="170" width="355" height="205" />
+        </mxCell>
+        <mxCell id="analytics" value="BeautySpace.Analytics&#10;Расчёт показателей&#10;Внутренний HTTP 5198" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="1075" y="190" width="315" height="165" />
+        </mxCell>
+        <mxCell id="sql" value="Microsoft SQL Server&#10;15 предметных таблиц&#10;Служебная схема admin" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="520" y="520" width="355" height="155" />
+        </mxCell>
+        <mxCell id="files" value="Копии и ключи&#10;Файлы .bak&#10;Ключ приложения" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="1040" y="520" width="350" height="155" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Схема интерфейсов по ролям" id="interfaces.png">
+    <mxGraphModel dx="1420" dy="680" grid="1" gridSize="10" page="1" pageWidth="1420" pageHeight="680">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" value="" edge="1" parent="1" source="login" target="client" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="" edge="1" parent="1" source="client" target="clientpages" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="" edge="1" parent="1" source="login" target="master" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="" edge="1" parent="1" source="master" target="masterpages" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" edge="1" parent="1" source="login" target="manager" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="" edge="1" parent="1" source="manager" target="managerpages" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="" edge="1" parent="1" source="login" target="director" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" edge="1" parent="1" source="director" target="directorpages" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="" edge="1" parent="1" source="login" target="admin" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="" edge="1" parent="1" source="admin" target="adminpages" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="login" value="Вход по логину и паролю" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="540" y="100" width="340" height="85" />
+        </mxCell>
+        <mxCell id="client" value="Клиент" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="25" y="290" width="250" height="75" />
+        </mxCell>
+        <mxCell id="clientpages" value="Обзор&#10;Свои записи&#10;Свои счета" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="25" y="435" width="250" height="220" />
+        </mxCell>
+        <mxCell id="master" value="Мастер" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="305" y="290" width="250" height="75" />
+        </mxCell>
+        <mxCell id="masterpages" value="Обзор&#10;Назначенные записи&#10;Свои смены" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="305" y="435" width="250" height="220" />
+        </mxCell>
+        <mxCell id="manager" value="Управляющий" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="585" y="290" width="250" height="75" />
+        </mxCell>
+        <mxCell id="managerpages" value="Записи и смены&#10;Каталог и услуги мастеров&#10;Счета и расходы" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="585" y="435" width="250" height="220" />
+        </mxCell>
+        <mxCell id="director" value="Директор" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="865" y="290" width="250" height="75" />
+        </mxCell>
+        <mxCell id="directorpages" value="Финансовый отчёт&#10;Графики и показатели&#10;Выгрузка CSV" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="865" y="435" width="250" height="220" />
+        </mxCell>
+        <mxCell id="admin" value="Администратор БД" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="1145" y="290" width="250" height="75" />
+        </mxCell>
+        <mxCell id="adminpages" value="Состояние БД и журнал&#10;Копии и восстановление&#10;Архив и шифрование" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="1145" y="435" width="250" height="220" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Структура служебной схемы admin" id="admin-schema.png">
+    <mxGraphModel dx="1420" dy="800" grid="1" gridSize="10" page="1" pageWidth="1420" pageHeight="800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e0" value="1:M" edge="1" parent="1" source="roles" target="permissions" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="1:0..1" edge="1" parent="1" source="appointments" target="archive" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=0;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="roles" value="Roles&#10;role_id PK&#10;Предметная схема" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="30" y="175" width="310" height="150" />
+        </mxCell>
+        <mxCell id="permissions" value="admin.RolePermissions&#10;role_id PK и FK&#10;permission_code PK&#10;enabled" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="500" y="150" width="425" height="200" />
+        </mxCell>
+        <mxCell id="settings" value="admin.Settings&#10;setting_id PK&#10;Параметры обслуживания&#10;и шифрования" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="1010" y="150" width="375" height="200" />
+        </mxCell>
+        <mxCell id="appointments" value="Appointments&#10;appointment_id PK&#10;Предметная схема" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="30" y="520" width="310" height="150" />
+        </mxCell>
+        <mxCell id="archive" value="admin.ArchivedAppointments&#10;appointment_id PK и FK&#10;archived_at и reopened_at&#10;Зашифрованный снимок" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="500" y="495" width="425" height="200" />
+        </mxCell>
+        <mxCell id="backups" value="admin.Backups&#10;backup_id PK&#10;Файл и время копии&#10;Проверка и восстановление" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#edf4ef;strokeColor=#789b84;fontSize=18;fontFamily=Segoe UI;">
+          <mxGeometry as="geometry" x="1010" y="495" width="375" height="200" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,92 @@
+{
+  "database": "BeautySpace_PascalFinalQA_20261127",
+  "executedAt": "2026-11-27T20:59:42.9440557+04:00",
+  "passed": true,
+  "stages": [
+    {
+      "name": "Build",
+      "passed": true,
+      "durationMs": 6467.0
+    },
+    {
+      "name": "Unit",
+      "passed": true,
+      "durationMs": 1076.0
+    },
+    {
+      "name": "Database",
+      "passed": true,
+      "durationMs": 1949.0
+    },
+    {
+      "name": "SQL unit",
+      "passed": true,
+      "durationMs": 419.0
+    },
+    {
+      "name": "Client registration",
+      "passed": true,
+      "durationMs": 1522.0
+    },
+    {
+      "name": "Business integration",
+      "passed": true,
+      "durationMs": 1735.0
+    },
+    {
+      "name": "RBAC",
+      "passed": true,
+      "durationMs": 2768.0
+    },
+    {
+      "name": "Schedules and analytics",
+      "passed": true,
+      "durationMs": 1505.0
+    },
+    {
+      "name": "Concurrent booking",
+      "passed": true,
+      "durationMs": 358.0
+    },
+    {
+      "name": "Backup, restore and archive",
+      "passed": true,
+      "durationMs": 52012.0
+    },
+    {
+      "name": "Load",
+      "passed": true,
+      "durationMs": 1766.0
+    },
+    {
+      "name": "Analytics outage and recovery",
+      "passed": true,
+      "durationMs": 3072.0
+    },
+    {
+      "name": "Browser",
+      "passed": true,
+      "durationMs": 16263.0
+    },
+    {
+      "name": "Registration browser",
+      "passed": true,
+      "durationMs": 3357.0
+    },
+    {
+      "name": "Security",
+      "passed": true,
+      "durationMs": 339.0
+    }
+  ],
+  "load": {
+    "requests": 120,
+    "concurrency": 6,
+    "passed": 120,
+    "durationSeconds": 1.565,
+    "requestsPerSecond": 76.66,
+    "p50ms": 5.92,
+    "p95ms": 16.84,
+    "maxMs": 40.53
+  }
+}

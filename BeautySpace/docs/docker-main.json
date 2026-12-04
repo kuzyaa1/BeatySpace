@@ -1,0 +1,7 @@
+{
+  "Database": "BeautySpace_Docker",
+  "DomainTables": 15,
+  "Accounts": 7,
+  "Website": "http://localhost:5187/",
+  "DockerVerified": true
+}

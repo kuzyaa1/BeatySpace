@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.npm-cache/
+**/.dotnet/
+.env
+.env.*
+appsettings.Local.json
+.local/
+.vs/

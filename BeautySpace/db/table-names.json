@@ -1,0 +1,25 @@
+{
+  "domain": {
+    "roles": "Roles",
+    "users": "Users",
+    "clients": "Clients",
+    "masters": "Masters",
+    "service_categories": "ServiceCategories",
+    "services": "Services",
+    "master_services": "MasterServices",
+    "schedules": "Schedules",
+    "appointments": "Appointments",
+    "appointment_services": "AppointmentServices",
+    "invoices": "Invoices",
+    "payments": "Payments",
+    "expenses": "Expenses",
+    "audit_logs": "AuditLogs",
+    "appointment_status_history": "AppointmentStatusHistory"
+  },
+  "administration": {
+    "settings": "Settings",
+    "role_permissions": "RolePermissions",
+    "backups": "Backups",
+    "archived_appointments": "ArchivedAppointments"
+  }
+}

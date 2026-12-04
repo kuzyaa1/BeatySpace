@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "accounts": 7,
+  "mobileRoles": 0,
+  "desktopWidths": [
+    1440,
+    1280,
+    1024
+  ],
+  "csv": true,
+  "apiErrors": 0
+}

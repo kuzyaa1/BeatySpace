@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="06.1 Структурная схема приложения — интерфейс">
+    <mxGraphModel page="1" pageWidth="1100" pageHeight="1220" grid="1" gridSize="10" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="web" value="&lt;b&gt;Клиентская часть — web/src (Vue 3)&lt;/b&gt;&lt;br&gt;&lt;br&gt;main.js → App.vue; запуск и отображение веб-интерфейса" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=28;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="130" y="10" width="840" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="shell" value="&lt;b&gt;Оболочка и основные формы&lt;/b&gt;&lt;br&gt;&lt;br&gt;App.vue — сеанс, навигация, определение роли&lt;br&gt;Формы записей, услуг, счетов и платежей&lt;br&gt;Клиент видит свои записи и счета&lt;br&gt;Мастер — собственные визиты и смены" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=24;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="180" width="520" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="registration" value="&lt;b&gt;Регистрация и общие элементы&lt;/b&gt;&lt;br&gt;&lt;br&gt;ClientRegistration.vue — новый CLIENT&lt;br&gt;PasswordInput.vue — поле пароля&lt;br&gt;style.css — единый стиль страниц&lt;br&gt;При регистрации нет выбора служебной роли" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=24;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="180" width="520" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="work" value="&lt;b&gt;Операционная работа салона&lt;/b&gt;&lt;br&gt;&lt;br&gt;DashboardPanel.vue — обзор рабочего кабинета&lt;br&gt;TeamPanel.vue — мастера, смены, услуги&lt;br&gt;ExpensesPanel.vue — расходы салона&lt;br&gt;Изменение каталога и расчётов: MANAGER" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=24;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="470" width="520" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="special" value="&lt;b&gt;Специализированные кабинеты&lt;/b&gt;&lt;br&gt;&lt;br&gt;AnalyticsPanel.vue — отчёт директора и CSV&lt;br&gt;AdminPanel.vue — состояние БД, журнал,&lt;br&gt;резервные копии, архив и защита данных&lt;br&gt;Администратор БД не назначает роли" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=24;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="470" width="520" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="&lt;b&gt;api.js — единый обмен с сервером&lt;/b&gt;&lt;br&gt;&lt;br&gt;fetch /api/...; JSON-запросы и разбор ответа&lt;br&gt;Cookie сеанса; получение и передача X-CSRF-TOKEN&lt;br&gt;Обработка кодов 400 / 401 / 403 / 404 / 409 / 429 / 503" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=26;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="90" y="770" width="920" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="backend" value="&lt;b&gt;ASP.NET Core Web API — контейнер web&lt;/b&gt;&lt;br&gt;&lt;br&gt;Сервер проверяет роль, параметры и принадлежность записей&lt;br&gt;Браузер не соединяется напрямую с Microsoft SQL Server" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=27;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1010" width="920" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge0" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="120" as="sourcePoint"/>
+            <mxPoint x="550" y="585" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="295" as="sourcePoint"/>
+            <mxPoint x="530" y="295" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="295" as="sourcePoint"/>
+            <mxPoint x="570" y="295" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="585" as="sourcePoint"/>
+            <mxPoint x="530" y="585" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="585" as="sourcePoint"/>
+            <mxPoint x="570" y="585" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="700" as="sourcePoint"/>
+            <mxPoint x="550" y="770" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="270" y="740"/>
+              <mxPoint x="550" y="740"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="830" y="700" as="sourcePoint"/>
+            <mxPoint x="550" y="740" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="830" y="740"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="HTTP / JSON" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="950" as="sourcePoint"/>
+            <mxPoint x="550" y="1010" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

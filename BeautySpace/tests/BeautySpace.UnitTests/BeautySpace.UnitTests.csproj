@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../server/InputRules.cs" Link="InputRules.cs" />
+    <Compile Include="../../analytics/ReportCalculator.cs" Link="ReportCalculator.cs" />
+    <Compile Include="../../contracts/AnalyticsContracts.cs" Link="AnalyticsContracts.cs" />
+  </ItemGroup>
+</Project>

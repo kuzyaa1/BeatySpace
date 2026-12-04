@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="05 Алгоритм резервного копирования">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="1390" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="start" value="Начало" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry x="325" y="25" width="450" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="choose" value="Команда «Создать копию»" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;shape=parallelogram;" vertex="1" parent="1">
+          <mxGeometry x="325" y="127" width="450" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="role" value="Роль администратора БД&#10;и CSRF-токен верны?" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rhombus;" vertex="1" parent="1">
+          <mxGeometry x="325" y="244" width="450" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="lock" value="Получение блокировки&#10;служебной операции" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="401" width="450" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="backup" value="Выполнение BACKUP DATABASE&#10;с параметром CHECKSUM" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="523" width="450" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="verify" value="Проверка файла&#10;RESTORE VERIFYONLY" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="650" width="450" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="ok" value="Копия читается&#10;без ошибок?" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rhombus;" vertex="1" parent="1">
+          <mxGeometry x="325" y="777" width="450" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="register" value="Регистрация файла в Backups&#10;и действия в AuditLogs" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="929" width="450" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="list" value="Обновление списка копий" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="1056" width="450" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="end" value="Конец" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry x="325" y="1173" width="450" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="SQL Server&#10;и файл .bak" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=25;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;shape=cylinder3;size=15;" vertex="1" parent="1">
+          <mxGeometry x="35" y="545" width="230" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="err" value="Сообщение об&#10;ошибке&#10;Копия не&#10;регистрируется" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=21.120689655172416;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="835" y="835" width="245" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" value="" source="start" target="choose" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" source="choose" target="role" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Да" source="role" target="lock" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" source="lock" target="backup" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" source="backup" target="verify" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" source="verify" target="ok" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Да" source="ok" target="register" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" source="register" target="list" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" source="list" target="end" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" source="backup" target="db" style="edgeStyle=none;rounded=0;html=0;endArrow=none;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="Нет" source="ok" target="err" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="834.5"/>
+              <mxPoint x="805" y="810"/>
+              <mxPoint x="957.5" y="810"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Нет" source="role" target="err" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="304.0"/>
+              <mxPoint x="1090" y="890"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="" source="err" target="end" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="957.5" y="1295"/>
+              <mxPoint x="805" y="1295"/>
+              <mxPoint x="805" y="1205.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

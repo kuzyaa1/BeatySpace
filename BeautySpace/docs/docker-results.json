@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "database": "BeautySpace_DockerQA",
+  "project": "beautyspace-qa",
+  "checkedAt": "2026-11-28T00:06:34.3227485+04:00",
+  "stages": [
+    {
+      "name": "SQL functions, triggers and rollback",
+      "passed": true,
+      "durationMs": 366
+    },
+    {
+      "name": "Client registration",
+      "passed": true,
+      "durationMs": 4931
+    },
+    {
+      "name": "Business CRUD",
+      "passed": true,
+      "durationMs": 3336
+    },
+    {
+      "name": "Roles",
+      "passed": true,
+      "durationMs": 4163
+    },
+    {
+      "name": "Shifts and analytics",
+      "passed": true,
+      "durationMs": 2516
+    },
+    {
+      "name": "Concurrent bookings",
+      "passed": true,
+      "durationMs": 585
+    },
+    {
+      "name": "Native backups, restore, archive and encryption",
+      "passed": true,
+      "durationMs": 12165
+    },
+    {
+      "name": "Load",
+      "passed": true,
+      "durationMs": 2048
+    },
+    {
+      "name": "Persistence across container recreation",
+      "passed": true,
+      "durationMs": 20614
+    },
+    {
+      "name": "Desktop pages and CSV",
+      "passed": true,
+      "durationMs": 24006
+    },
+    {
+      "name": "Desktop client signup",
+      "passed": true,
+      "durationMs": 6047
+    },
+    {
+      "name": "UI states",
+      "passed": true,
+      "durationMs": 4516
+    }
+  ]
+}

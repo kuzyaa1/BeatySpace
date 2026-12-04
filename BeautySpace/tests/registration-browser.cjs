@@ -1,0 +1,45 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { chromium } = require(process.env.BEAUTYSPACE_PLAYWRIGHT || 'playwright');
+const base = process.argv[2] || 'http://127.0.0.1:5191';
+const output = process.argv[3] || '.local/registration';
+const desktopOnly = process.env.BEAUTYSPACE_DESKTOP_ONLY === '1';
+(async () => {
+  await fs.mkdir(output, { recursive: true });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.BEAUTYSPACE_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
+  try {
+    const page = await browser.newPage({ viewport: desktopOnly ? { width: 1440, height: 1000 } : { width: 390, height: 844 }, locale: 'ru-RU' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(base);
+    await page.getByRole('button', { name: 'Нет аккаунта? Регистрация клиента', exact: true }).click();
+    await page.getByRole('heading', { name: 'Регистрация клиента', exact: true }).waitFor();
+    assert.equal(await page.getByRole('combobox').count(), 0);
+    const login = 'websignup_' + Date.now();
+    await page.getByLabel('Имя', { exact: true }).fill('Тест');
+    await page.getByLabel('Фамилия', { exact: true }).fill('Регистрации');
+    await page.getByLabel('Электронная почта', { exact: true }).fill('web-registration@example.test');
+    await page.getByLabel('Телефон', { exact: true }).fill('+7 900 000-00-98');
+    await page.getByLabel('Логин', { exact: true }).fill(login);
+    await page.getByLabel('Пароль', { exact: true }).fill('ClientDemo123');
+    await page.getByLabel('Повторите пароль', { exact: true }).fill('ClientDemo123');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await page.screenshot({ path: path.join(output, desktopOnly ? 'registration-desktop.png' : 'registration-mobile.png'), fullPage: true });
+    const registered = page.waitForResponse(response => response.url().endsWith('/api/auth/register'));
+    await page.getByRole('button', { name: 'Зарегистрироваться', exact: true }).click();
+    const result = await registered;
+    assert.equal(result.status(), 201);
+    assert.equal((await result.json()).role, 'CLIENT');
+    await page.getByRole('heading', { name: 'Вход в систему', exact: true }).waitFor();
+    assert.equal(await page.getByLabel('Логин', { exact: true }).inputValue(), login);
+    await page.getByLabel('Пароль', { exact: true }).fill('ClientDemo123');
+    await page.getByRole('button', { name: 'Войти', exact: true }).click();
+    await page.getByRole('heading', { name: 'Ближайшие визиты', exact: true }).waitFor();
+    assert.equal(await page.locator('.account strong').innerText(), 'Клиент');
+    assert.deepEqual(await page.getByRole('navigation', { name: 'Разделы', exact: true }).getByRole('button').allTextContents(), ['Обзор', 'Записи', 'Счета']);
+    assert.equal(await page.getByRole('alert').count(), 0);
+    assert.deepEqual(errors, []);
+    console.log('Registration browser passed: ' + (desktopOnly ? 'desktop' : 'mobile') + ' form, CLIENT account, separate login and client-only navigation.');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

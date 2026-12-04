@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="13.2 Структурная схема БД — SQL-логика">
+    <mxGraphModel page="1" pageWidth="1100" pageHeight="1390" grid="1" gridSize="10" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="sql" value="&lt;b&gt;SQL-логика BeautySpace_Docker&lt;/b&gt;&lt;br&gt;&lt;br&gt;Выполнение правил предметной области и расчёт показателей" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=27;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="110" y="10" width="880" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="views" value="&lt;b&gt;Представления (3)&lt;/b&gt;&lt;br&gt;&lt;br&gt;v_appointment_details — визит и услуги&lt;br&gt;v_invoice_totals — начислено, оплачено, остаток&lt;br&gt;v_daily_finance — поступления и расходы" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="165" width="520" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="procedures" value="&lt;b&gt;Хранимые процедуры (3)&lt;/b&gt;&lt;br&gt;&lt;br&gt;create_appointment — визит и состав услуг&lt;br&gt;issue_invoice — счёт по завершённому визиту&lt;br&gt;register_payment — платёж в пределах остатка" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="165" width="520" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="functions" value="&lt;b&gt;Функции (3)&lt;/b&gt;&lt;br&gt;&lt;br&gt;fn_booking_total — историческая сумма визита&lt;br&gt;fn_invoice_balance — неоплаченный остаток&lt;br&gt;fn_finance_period — финансовая сводка" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="420" width="520" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="triggers" value="&lt;b&gt;Триггеры (5)&lt;/b&gt;&lt;br&gt;&lt;br&gt;appointment_change_guard&lt;br&gt;schedule_overlap_guard&lt;br&gt;appointment_service_guard&lt;br&gt;invoice_completed_appointment&lt;br&gt;payment_balance_guard" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="420" width="520" height="225" as="geometry"/>
+        </mxCell>
+        <mxCell id="integrity" value="&lt;b&gt;Целостность и конкуренция&lt;/b&gt;&lt;br&gt;&lt;br&gt;PK / FK / UNIQUE / NOT NULL / CHECK&lt;br&gt;Транзакции: BEGIN / COMMIT / ROLLBACK&lt;br&gt;sp_getapplock — блокировка мастера и даты&lt;br&gt;Проверка пересечений смен и визитов" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="700" width="520" height="225" as="geometry"/>
+        </mxCell>
+        <mxCell id="indexes" value="&lt;b&gt;Индексы доступа (7)&lt;/b&gt;&lt;br&gt;&lt;br&gt;Appointments — клиент / мастер и дата&lt;br&gt;Schedules — мастер и дата&lt;br&gt;Payments — счёт; статус и дата&lt;br&gt;Expenses — дата&lt;br&gt;AppointmentStatusHistory — визит и время" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="700" width="520" height="225" as="geometry"/>
+        </mxCell>
+        <mxCell id="maintenance" value="&lt;b&gt;Обслуживание и защита&lt;/b&gt;&lt;br&gt;&lt;br&gt;admin.Settings — параметры хранения и защиты&lt;br&gt;admin.Backups — метаданные файлов копий&lt;br&gt;admin.ArchivedAppointments — снимки визитов&lt;br&gt;admin.RolePermissions — разрешения API&lt;br&gt;Управление аккаунтами через панель БД отсутствует" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=21.6;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="980" width="520" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="storage" value="&lt;b&gt;Постоянное хранение Docker&lt;/b&gt;&lt;br&gt;&lt;br&gt;sql-data — файлы SQL Server&lt;br&gt;sql-backups — резервные файлы .bak&lt;br&gt;app-state — ключи защиты приложения&lt;br&gt;BACKUP WITH CHECKSUM; RESTORE VERIFYONLY&lt;br&gt;Восстановление — отдельная БД + DBCC CHECKDB" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=20.3;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="980" width="520" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="dependencies" value="&lt;b&gt;Записывающие зависимости&lt;/b&gt;&lt;br&gt;&lt;br&gt;create_appointment → Appointments + AppointmentServices&lt;br&gt;issue_invoice → Invoices; register_payment → Payments + AuditLogs" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=21;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="1260" width="1080" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge0" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="115" as="sourcePoint"/>
+            <mxPoint x="550" y="1100" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="265" as="sourcePoint"/>
+            <mxPoint x="530" y="265" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="265" as="sourcePoint"/>
+            <mxPoint x="570" y="265" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="520" as="sourcePoint"/>
+            <mxPoint x="530" y="520" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="520" as="sourcePoint"/>
+            <mxPoint x="570" y="520" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="810" as="sourcePoint"/>
+            <mxPoint x="530" y="810" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="810" as="sourcePoint"/>
+            <mxPoint x="570" y="810" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="1100" as="sourcePoint"/>
+            <mxPoint x="530" y="1100" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="1100" as="sourcePoint"/>
+            <mxPoint x="570" y="1100" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

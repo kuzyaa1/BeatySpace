@@ -1,0 +1,8 @@
+FROM mcr.microsoft.com/mssql/server:2022-latest
+WORKDIR /bootstrap
+COPY db/ ./db/
+COPY docker/init-db.sh docker/application-login.sql ./
+USER root
+RUN sed -i 's/\r$//' /bootstrap/init-db.sh && chmod 755 /bootstrap/init-db.sh
+USER mssql
+ENTRYPOINT ["/bin/bash", "/bootstrap/init-db.sh"]

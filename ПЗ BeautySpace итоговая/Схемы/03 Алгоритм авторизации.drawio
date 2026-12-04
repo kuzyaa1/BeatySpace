@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="03 Алгоритм авторизации">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="1710" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="start" value="Начало" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry x="325" y="25" width="450" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="input" value="Ввод логина и пароля" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;shape=parallelogram;" vertex="1" parent="1">
+          <mxGeometry x="325" y="143" width="450" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="valid" value="Поля заполнены&#10;корректно?" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rhombus;" vertex="1" parent="1">
+          <mxGeometry x="325" y="271" width="450" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="connect" value="Подключение к MS SQL Server" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="434" width="450" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="lookup" value="Поиск активного пользователя&#10;по логину в таблице Users" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="567" width="450" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="found" value="Пользователь&#10;найден?" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rhombus;" vertex="1" parent="1">
+          <mxGeometry x="325" y="705" width="450" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="hash" value="Проверка хеша пароля&#10;PasswordHasher PBKDF2" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="868" width="450" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="match" value="Пароль верен?" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rhombus;" vertex="1" parent="1">
+          <mxGeometry x="325" y="1006" width="450" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="session" value="Формирование роли и claims&#10;Создание cookie сеанса" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="1169" width="450" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="open" value="Открытие доступных&#10;разделов личного кабинета" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="325" y="1307" width="450" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="end" value="Конец" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=27;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=1;arcSize=25;" vertex="1" parent="1">
+          <mxGeometry x="325" y="1445" width="450" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="База данных&#10;Users и Roles" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=25;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;shape=cylinder3;size=15;" vertex="1" parent="1">
+          <mxGeometry x="35" y="545" width="225" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="error" value="Сообщение об&#10;ошибке&#10;Повторный ввод" style="whiteSpace=wrap;html=0;fontFamily=Times New Roman;fontSize=25;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;strokeWidth=1.5;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="850" y="580" width="225" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" value="" source="start" target="input" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" source="input" target="valid" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Да" source="valid" target="connect" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" source="connect" target="lookup" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" source="lookup" target="found" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="Да" source="found" target="hash" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" source="hash" target="match" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="Да" source="match" target="session" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" source="session" target="open" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" source="open" target="end" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="" source="lookup" target="db" style="edgeStyle=none;rounded=0;html=0;endArrow=none;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="Нет" source="valid" target="error" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="328.5"/>
+              <mxPoint x="820" y="555"/>
+              <mxPoint x="962.5" y="555"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="Нет" source="found" target="error" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="762.5"/>
+              <mxPoint x="820" y="555"/>
+              <mxPoint x="962.5" y="555"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="Нет" source="match" target="error" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="1063.5"/>
+              <mxPoint x="820" y="555"/>
+              <mxPoint x="962.5" y="555"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" source="error" target="input" style="edgeStyle=none;rounded=0;html=0;endArrow=block;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontFamily=Times New Roman;fontSize=22;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="637.5"/>
+              <mxPoint x="1090" y="180"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note0" value="Логин используется для поиска. В базе хранится хеш пароля, а не открытый пароль." style="text;html=0;fontFamily=Times New Roman;fontSize=25;fontColor=#000000;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="-100" y="1615" width="1300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="note1" value="Ошибка соединения с БД возвращает сообщение о недоступности сервиса." style="text;html=0;fontFamily=Times New Roman;fontSize=23;fontColor=#000000;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="-100" y="1655" width="1300" height="90" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

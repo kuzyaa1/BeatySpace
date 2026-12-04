@@ -1,0 +1,76 @@
+{
+  "startedAt": "2026-12-03T21:47:53.260Z",
+  "baseUrl": "http://127.0.0.1:5195",
+  "database": "BeautySpace_DockerQA_20261204",
+  "scenario": "Alternating GET /api/catalog/services and GET /api/appointments; separate CLIENT accounts and cookie jars",
+  "users": 100,
+  "requestsPerUser": 200,
+  "thinkTimeMs": 10,
+  "loginRateLimitRespected": true,
+  "authenticationRetries429": 6,
+  "profiles": [
+    {
+      "users": 1,
+      "requests": 200,
+      "success": 200,
+      "errors": 0,
+      "statuses": {
+        "200": 200
+      },
+      "durationSeconds": 5.943,
+      "requestsPerSecond": 33.66,
+      "p50ms": 6.85,
+      "p95ms": 12.07,
+      "maxMs": 28.2,
+      "passed": true
+    },
+    {
+      "users": 10,
+      "requests": 2000,
+      "success": 2000,
+      "errors": 0,
+      "statuses": {
+        "200": 2000
+      },
+      "durationSeconds": 5.956,
+      "requestsPerSecond": 335.78,
+      "p50ms": 9.23,
+      "p95ms": 18.24,
+      "maxMs": 40.93,
+      "passed": true
+    },
+    {
+      "users": 50,
+      "requests": 10000,
+      "success": 10000,
+      "errors": 0,
+      "statuses": {
+        "200": 10000
+      },
+      "durationSeconds": 8.988,
+      "requestsPerSecond": 1112.61,
+      "p50ms": 26.85,
+      "p95ms": 57.1,
+      "maxMs": 144.24,
+      "passed": true
+    },
+    {
+      "users": 100,
+      "requests": 20000,
+      "success": 20000,
+      "errors": 0,
+      "statuses": {
+        "200": 20000
+      },
+      "durationSeconds": 14.372,
+      "requestsPerSecond": 1391.58,
+      "p50ms": 50.13,
+      "p95ms": 94.31,
+      "maxMs": 341.36,
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-12-03T21:49:41.900Z",
+  "passed": true,
+  "scope": "Short local HTTP read workload; no browser rendering, booking writes or maximum sustainable capacity measurement."
+}

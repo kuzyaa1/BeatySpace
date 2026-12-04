@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-27T21:18:29.8544576+04:00",
+  "scope": "Desktop web application",
+  "accounts": 7,
+  "desktopWidths": [
+    1440,
+    1280,
+    1024
+  ],
+  "pagesChecked": "All available pages of each account",
+  "csv": true,
+  "apiErrors": 0,
+  "clientRegistration": true,
+  "states": {
+    "passed": true,
+    "passwordVisibility": true,
+    "keyboardFocus": true,
+    "registrationError": true,
+    "dependentFields": true,
+    "filterEmptyState": true
+  },
+  "screenshots": ".local/design-review"
+}

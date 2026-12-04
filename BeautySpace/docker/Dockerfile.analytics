@@ -1,0 +1,13 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /source
+COPY contracts/ contracts/
+COPY analytics/ analytics/
+RUN dotnet publish analytics/BeautySpace.Analytics.csproj -c Release -o /publish --nologo
+
+FROM mcr.microsoft.com/dotnet/aspnet:9.0
+WORKDIR /app
+COPY --from=build /publish/ ./
+ENV ASPNETCORE_HTTP_PORTS=8080
+USER app
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "BeautySpace.Analytics.dll"]

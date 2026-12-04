@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="13.1 Структурная схема БД — таблицы">
+    <mxGraphModel page="1" pageWidth="1100" pageHeight="1440" grid="1" gridSize="10" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="roles" value="&lt;b&gt;Пользователи приложения&lt;/b&gt;&lt;br&gt;&lt;br&gt;Клиент; мастер; управляющий; директор; администратор БД" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=26;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="10" width="1080" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="&lt;b&gt;Серверная граница доступа&lt;/b&gt;&lt;br&gt;&lt;br&gt;RBAC и фильтр собственных данных → SalonDb → SQL Server&lt;br&gt;Администратор БД выполняет только техническое обслуживание" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=25;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="50" y="150" width="1000" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="database" value="&lt;b&gt;BeautySpace_Docker&lt;/b&gt;&lt;br&gt;&lt;br&gt;19 таблиц: 15 основных (dbo) и 4 служебные (admin)" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=27;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="130" y="325" width="840" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="identity" value="&lt;b&gt;dbo — пользователи и доступ&lt;/b&gt;&lt;br&gt;&lt;br&gt;Roles: role_id&lt;br&gt;Users: user_id; role_id&lt;br&gt;Clients: client_id; user_id UNIQUE&lt;br&gt;Masters: master_id; user_id UNIQUE" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=23;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="490" width="520" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="catalog" value="&lt;b&gt;dbo — услуги и расписание&lt;/b&gt;&lt;br&gt;&lt;br&gt;ServiceCategories: category_id&lt;br&gt;Services: service_id; category_id&lt;br&gt;MasterServices: master_id + service_id&lt;br&gt;Schedules: schedule_id; master_id" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=23;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="490" width="520" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="booking" value="&lt;b&gt;dbo — визиты и их состав&lt;/b&gt;&lt;br&gt;&lt;br&gt;Appointments: appointment_id&lt;br&gt;FK: client_id, master_id&lt;br&gt;AppointmentServices: appointment_id + service_id&lt;br&gt;AppointmentStatusHistory: status_history_id&lt;br&gt;FK истории: appointment_id" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=23;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="750" width="520" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="finance" value="&lt;b&gt;dbo — счета, платежи, расходы&lt;/b&gt;&lt;br&gt;&lt;br&gt;Invoices: invoice_id; appointment_id UNIQUE&lt;br&gt;Payments: payment_id; invoice_id&lt;br&gt;Expenses: expense_id; recorded_by_user_id&lt;br&gt;Клиент счёта определяется через визит" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=23;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="750" width="520" height="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="audit" value="&lt;b&gt;dbo — аудит действий&lt;/b&gt;&lt;br&gt;&lt;br&gt;AuditLogs: audit_id; user_id&lt;br&gt;Событие, объект, дата; old_value / new_value&lt;br&gt;Журнал не редактируется через веб-интерфейс" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=23;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="1040" width="520" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin" value="&lt;b&gt;admin — технические данные&lt;/b&gt;&lt;br&gt;&lt;br&gt;Settings: setting_id = 1&lt;br&gt;RolePermissions: role_id + permission_code&lt;br&gt;Backups: backup_id&lt;br&gt;ArchivedAppointments: appointment_id" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=23;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="1040" width="520" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="keys" value="&lt;b&gt;Ключевые зависимости&lt;/b&gt;&lt;br&gt;&lt;br&gt;Clients / Masters → Appointments → Invoices → Payments&lt;br&gt;Services → MasterServices / AppointmentServices; Users → Expenses / AuditLogs&lt;br&gt;PK — идентификатор; после «;» указаны FK; «+» — составной ключ." style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=14;fontFamily=Times New Roman;fontSize=22;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="10" y="1265" width="1080" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge0" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="110" as="sourcePoint"/>
+            <mxPoint x="550" y="150" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge1" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="280" as="sourcePoint"/>
+            <mxPoint x="550" y="325" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="435" as="sourcePoint"/>
+            <mxPoint x="550" y="1135" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge3" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="597" as="sourcePoint"/>
+            <mxPoint x="530" y="597" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="597" as="sourcePoint"/>
+            <mxPoint x="570" y="597" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="872" as="sourcePoint"/>
+            <mxPoint x="530" y="872" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="872" as="sourcePoint"/>
+            <mxPoint x="570" y="872" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="1135" as="sourcePoint"/>
+            <mxPoint x="530" y="1135" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" value="" style="edgeStyle=none;endArrow=open;endFill=0;strokeColor=#000000;fontFamily=Times New Roman;fontSize=19;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="1135" as="sourcePoint"/>
+            <mxPoint x="570" y="1135" as="targetPoint"/>
+            <Array as="points"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

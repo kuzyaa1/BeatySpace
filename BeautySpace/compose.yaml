@@ -1,0 +1,91 @@
+name: beautyspace
+
+services:
+  sqlserver:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.sql
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: Y
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: ${SQL_SA_PASSWORD:?Run Start-Docker.ps1 first}
+      MSSQL_BACKUP_DIR: /var/opt/mssql/backup
+      MSSQL_MEMORY_LIMIT_MB: 2048
+    ports:
+      - "127.0.0.1:${SQL_PORT:-14330}:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+      - sql-backups:/var/opt/mssql/backup
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT 1' -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  db-init:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.init
+    platform: linux/amd64
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      SQL_SA_PASSWORD: ${SQL_SA_PASSWORD:?Run Start-Docker.ps1 first}
+      SQL_APP_PASSWORD: ${SQL_APP_PASSWORD:?Run Start-Docker.ps1 first}
+      BEAUTYSPACE_DATABASE: ${BEAUTYSPACE_DATABASE:-BeautySpace_Docker}
+    restart: "no"
+
+  analytics:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.analytics
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      Analytics__ApiKey: ${ANALYTICS_API_KEY:?Run Start-Docker.ps1 first}
+    healthcheck:
+      test: ["CMD", "dotnet", "BeautySpace.Analytics.dll", "--healthcheck"]
+      interval: 15s
+      timeout: 7s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      analytics:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__BeautySpace: "Server=sqlserver,1433;Database=${BEAUTYSPACE_DATABASE:-BeautySpace_Docker};User ID=beautyspace_app;Password=${SQL_APP_PASSWORD:?Run Start-Docker.ps1 first};Encrypt=True;TrustServerCertificate=True"
+      Analytics__BaseUrl: http://analytics:8080/
+      Analytics__ApiKey: ${ANALYTICS_API_KEY:?Run Start-Docker.ps1 first}
+      Analytics__AutoStart: "false"
+      Admin__KeyDirectory: /app-state/admin
+      DataProtection__KeyDirectory: /app-state/keyring
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5187}:8080"
+    volumes:
+      - app-state:/app-state
+      # SQL Server and the API see the same backup path and use the same file UID.
+      - sql-backups:/var/opt/mssql/backup
+    healthcheck:
+      test: ["CMD", "dotnet", "BeautySpace.Api.dll", "--healthcheck"]
+      interval: 15s
+      timeout: 7s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  sql-data:
+  sql-backups:
+  app-state:

@@ -1,0 +1,57 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { chromium } = require(process.env.BEAUTYSPACE_PLAYWRIGHT || 'playwright');
+const base = process.argv[2] || 'http://127.0.0.1:5191';
+const output = process.argv[3] || '.local/design-review';
+
+(async () => {
+  await fs.mkdir(output, { recursive: true });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.BEAUTYSPACE_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, locale: 'ru-RU' });
+    await page.goto(base);
+    const password = page.getByLabel('Пароль', { exact: true });
+    await password.fill('ExampleDesign123');
+    await page.getByRole('button', { name: 'Показать пароль', exact: true }).click();
+    assert.equal(await password.getAttribute('type'), 'text');
+    assert.equal(await password.inputValue(), 'ExampleDesign123');
+    await page.getByRole('button', { name: 'Скрыть пароль', exact: true }).click();
+    assert.equal(await password.getAttribute('type'), 'password');
+    await password.focus();
+    assert.notEqual(await password.evaluate(node => getComputedStyle(node).outlineStyle), 'none');
+    await page.getByRole('button', { name: 'Нет аккаунта? Регистрация клиента', exact: true }).click();
+    await page.getByLabel('Имя', { exact: true }).fill('Тест');
+    await page.getByLabel('Фамилия', { exact: true }).fill('Дизайна');
+    await page.getByLabel('Электронная почта', { exact: true }).fill('design@example.test');
+    await page.getByLabel('Телефон', { exact: true }).fill('+7 900 000-00-99');
+    await page.getByLabel('Логин', { exact: true }).fill('design_check');
+    await page.getByLabel('Пароль', { exact: true }).fill('ExampleDesign123');
+    await page.getByLabel('Повторите пароль', { exact: true }).fill('OtherDesign123');
+    let registrations = 0;
+    page.on('request', request => { if (request.method() === 'POST' && request.url().endsWith('/api/auth/register')) registrations++; });
+    await page.getByRole('button', { name: 'Зарегистрироваться', exact: true }).click();
+    assert.equal(await page.getByRole('alert').innerText(), 'Пароль и подтверждение не совпадают.');
+    assert.equal(registrations, 0);
+    await page.screenshot({ path: path.join(output, 'registration-error.png'), fullPage: true });
+    await page.getByRole('button', { name: 'Уже есть аккаунт? Войти', exact: true }).click();
+    await page.getByLabel('Логин', { exact: true }).fill('client');
+    await page.getByLabel('Пароль', { exact: true }).fill('Client123');
+    await page.getByRole('button', { name: 'Войти', exact: true }).click();
+    const nav = page.getByRole('navigation', { name: 'Разделы', exact: true });
+    await nav.getByRole('button', { name: 'Записи', exact: true }).click();
+    await page.getByRole('heading', { name: 'Новая запись', exact: true }).waitFor();
+    const masters = page.getByRole('combobox', { name: /^Мастер/ });
+    assert.equal(await masters.isDisabled(), true);
+    assert.equal(await page.getByRole('combobox', { name: /^Время/ }).isDisabled(), true);
+    await page.getByLabel('Поиск', { exact: true }).fill('несуществующая_услуга_дизайн');
+    await page.getByRole('heading', { name: 'Ничего не найдено', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Сбросить', exact: true }).click();
+    assert.equal(await page.getByRole('heading', { name: 'Ничего не найдено', exact: true }).count(), 0);
+    await page.locator('.table-wrap').first().focus();
+    assert.equal(await page.locator('.table-wrap').first().evaluate(node => node === document.activeElement), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await fs.writeFile(path.join(output, 'states-results.json'), JSON.stringify({ passed: true, passwordVisibility: true, keyboardFocus: true, registrationError: true, dependentFields: true, filterEmptyState: true }, null, 2));
+    console.log('Design states passed: password visibility, keyboard focus, registration errors, dependent fields and empty search.');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
