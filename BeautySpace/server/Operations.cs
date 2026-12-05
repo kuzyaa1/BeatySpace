@@ -93,7 +93,7 @@ static class Operations
 
     private static async Task<IResult> ChangeStatus(int id, StatusForm form, ClaimsPrincipal user, SalonDb db, CancellationToken ct)
     {
-        var isClient = user.IsInRole("CLIENT") && form.Status is "CONFIRMED" or "CANCELLED";
+        var isClient = user.IsInRole("CLIENT") && form.Status == "CANCELLED";
         var isMaster = user.IsInRole("MASTER") && form.Status is "IN_PROGRESS" or "COMPLETED";
         var isManager = user.IsInRole("MANAGER") && form.Status is "CONFIRMED" or "CANCELLED" or "NO_SHOW";
         if (!isClient && !isMaster && !isManager)

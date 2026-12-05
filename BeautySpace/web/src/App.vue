@@ -242,7 +242,9 @@ function actions(row) {
     if (row.status === 'IN_PROGRESS') return [['COMPLETED', 'Завершить']]
     return []
   }
-  if (row.status === 'NEW') return [['CONFIRMED', 'Подтвердить'], ['CANCELLED', 'Отменить']]
+  if (row.status === 'NEW') return manager.value
+    ? [['CONFIRMED', 'Подтвердить'], ['CANCELLED', 'Отменить']]
+    : [['CANCELLED', 'Отменить']]
   if (row.status === 'CONFIRMED') return manager.value
     ? [['NO_SHOW', 'Неявка'], ['CANCELLED', 'Отменить']]
     : [['CANCELLED', 'Отменить']]

@@ -38,6 +38,11 @@ foreach ($login in $accounts) {
     Request POST '/auth/login' $session @{ login = $login; password = 'DemoPass2026!' } 401
 }
 
+# Confirmation belongs only to the manager, even when bypassing the interface.
+foreach ($login in @('client', 'client2', 'master', 'master2', 'director', 'admin')) {
+    Request PATCH '/appointments/2147483647/status' $sessions[$login] @{ status = 'CONFIRMED' } 403
+}
+Request PATCH '/appointments/2147483647/status' $sessions.manager @{ status = 'CONFIRMED' } 404
 # A password belonging to a different account must fail, including for the same role.
 Request POST '/auth/login' $sessions.client @{ login = 'client2'; password = 'Client123' } 401
 Request POST '/auth/login' $sessions.master @{ login = 'master2'; password = 'Master123' } 401
