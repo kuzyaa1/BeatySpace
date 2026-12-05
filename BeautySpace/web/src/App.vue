@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
-import { api, resetToken } from './api.js'
+import { api, resetToken, waitForDatabase } from './api.js'
 import AdminPanel from './AdminPanel.vue'
 import AnalyticsPanel from './AnalyticsPanel.vue'
 import TeamPanel from './TeamPanel.vue'
@@ -44,6 +44,7 @@ const user = ref(null)
 const view = ref('')
 const busy = ref(false)
 const starting = ref(true)
+const startupError = ref('')
 const message = ref('')
 const error = ref('')
 const login = reactive({ login: '', password: '' })
@@ -150,19 +151,26 @@ async function refresh() {
   }
 }
 
-onMounted(async () => {
+async function initialize() {
+  starting.value = true
+  startupError.value = ''
   try {
+    await waitForDatabase()
     user.value = await api('/auth/me')
     if (visiblePages.value.length) await openPage(visiblePages.value[0])
   } catch (failure) {
-    if (failure.status !== 401) error.value = failure.message
+    if (failure.status !== 401) startupError.value = failure.message
   } finally {
     starting.value = false
   }
-})
+}
+onMounted(initialize)
 
 function signIn() {
   return run(async () => {
+    message.value = 'Проверяем соединение с базой данных…'
+    await waitForDatabase()
+    message.value = ''
     user.value = await api('/auth/login', 'POST', login)
     view.value = ''
     resetToken()
@@ -316,7 +324,16 @@ function pay() {
       </div>
     </div>
   </header>
-  <main v-if="starting" class="wrap"><p>Загрузка…</p></main>
+  <main v-if="starting || startupError" class="wrap">
+    <section class="panel" aria-live="polite">
+      <h1>{{ starting ? 'Запуск приложения' : 'Подключение недоступно' }}</h1>
+      <p v-if="starting" role="status">Проверяем соединение с базой данных. После запуска Docker это может занять до 45 секунд…</p>
+      <template v-else>
+        <p class="notice error" role="alert">{{ startupError }}</p>
+        <button @click="initialize">Повторить подключение</button>
+      </template>
+    </section>
+  </main>
   <main v-else-if="!user" class="login-layout">
     <section class="intro">
       <span class="eyebrow">САЛОН КРАСОТЫ</span>

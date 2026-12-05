@@ -1,5 +1,33 @@
 let csrfToken
 
+export async function waitForDatabase({ timeoutMs = 45000, retryDelayMs = 1500 } = {}) {
+  const deadline = Date.now() + timeoutMs
+  do {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), Math.min(5000, Math.max(1, deadline - Date.now())))
+    try {
+      const response = await fetch('/api/health', { cache: 'no-store', signal: controller.signal })
+      if (response.ok) return
+      if (response.status !== 503) {
+        const error = new Error('Не удалось проверить готовность приложения. Повторите подключение.')
+        error.status = response.status
+        throw error
+      }
+    } catch (failure) {
+      if (failure.status) throw failure
+      // Only readiness checks are retried; payments and other writes are never replayed.
+    } finally {
+      clearTimeout(timer)
+    }
+    const remaining = deadline - Date.now()
+    if (remaining <= 0) break
+    await new Promise(resolve => setTimeout(resolve, Math.min(retryDelayMs, remaining)))
+  } while (Date.now() < deadline)
+  const error = new Error('Нет соединения с базой данных. Убедитесь, что Docker запущен, и повторите подключение.')
+  error.status = 503
+  throw error
+}
+
 export function resetToken() {
   csrfToken = undefined
 }
