@@ -7,8 +7,7 @@ static class AdminData
     public static Task<AdminSettings> SettingsAsync(SalonDb db, CancellationToken ct) =>
         db.Database.SqlQuery<AdminSettings>($"""
             SELECT backup_enabled AS "BackupEnabled", backup_hour AS "BackupHour", retention_days AS "RetentionDays",
-                   archive_enabled AS "ArchiveEnabled", archive_after_days AS "ArchiveAfterDays",
-                   encryption_algorithm AS "EncryptionAlgorithm"
+                   archive_enabled AS "ArchiveEnabled", archive_after_days AS "ArchiveAfterDays"
             FROM admin.Settings WHERE setting_id = 1
             """).SingleAsync(ct);
 
@@ -59,6 +58,6 @@ static class AdminData
 }
 
 sealed record AdminSettings(bool BackupEnabled, int BackupHour, int RetentionDays,
-    bool ArchiveEnabled, int ArchiveAfterDays, string EncryptionAlgorithm);
+    bool ArchiveEnabled, int ArchiveAfterDays);
 
 sealed class AdminOperationException(string message) : Exception(message);

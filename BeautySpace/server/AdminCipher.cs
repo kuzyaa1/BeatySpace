@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.DataProtection;
 sealed class AdminCipher
 {
     public const string Prefix = "enc:v1:";
+    public const string DefaultAlgorithm = "AES-256-GCM";
     private readonly IDataProtector protector;
     private readonly Lazy<byte[]> masterKey;
 
@@ -18,8 +19,9 @@ sealed class AdminCipher
 
     public static bool IsSupported(string? algorithm) => algorithm is "AES-128-GCM" or "AES-256-GCM";
 
-    public string Seal(string plaintext, string algorithm, string purpose)
+    public string Seal(string plaintext, string purpose)
     {
+        const string algorithm = DefaultAlgorithm;
         var key = DeriveKey(algorithm);
         var data = Encoding.UTF8.GetBytes(plaintext);
         var envelope = new byte[28 + data.Length];

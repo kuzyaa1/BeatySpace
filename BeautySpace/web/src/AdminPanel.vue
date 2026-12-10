@@ -67,9 +67,7 @@ async function load() {
     settings.value = policy
     archive.value = rows
   } else if (current.value === 'security') {
-    const [policy, counts] = await Promise.all([api('/admin/settings'), api('/admin/security')])
-    settings.value = policy
-    security.value = counts
+    security.value = await api('/admin/security')
   }
 }
 
@@ -153,14 +151,6 @@ function reopen(row) {
   }, 'Запись возвращена в рабочий список.')
 }
 
-function protectContacts() {
-  return perform(async () => {
-    await api('/admin/settings', 'PUT', settings.value)
-    const result = await api('/admin/security/protect', 'POST')
-    await load()
-    feedback.value = 'Защищено персональных полей: ' + result.count + '.'
-  })
-}
 </script>
 
 <template>
@@ -288,16 +278,12 @@ function protectContacts() {
     </section>
   </template>
 
-  <template v-if="current === 'security' && settings">
+  <template v-if="current === 'security'">
     <section class="panel">
       <h2>Шифрование персональных данных</h2>
       <p>Защищаются ФИО, адреса электронной почты, телефоны и новые архивные снимки. Пароли сохраняются в виде хешей PBKDF2.</p>
       <p v-if="security" class="admin-help"><strong>{{ security.protected }} из {{ security.total }}</strong> персональных полей зашифровано.</p>
-      <form class="form-grid admin-help" @submit.prevent="saveSettings">
-        <label>Алгоритм<select v-model="settings.encryptionAlgorithm"><option>AES-256-GCM</option><option>AES-128-GCM</option></select></label>
-        <button :disabled="busy">Сохранить настройку</button>
-        <button type="button" class="quiet" :disabled="busy" @click="protectContacts">Зашифровать данные</button>
-      </form>
+      <p class="admin-help">Персональные данные шифруются автоматически при сохранении. Пароли хранятся в виде хешей. Администратор контролирует состояние защиты.</p>
       <p class="muted admin-help">Для переноса зашифрованных данных нужны ключ приложения и связанное хранилище ключей ASP.NET. SQL Server Express формирует копии в штатном формате .bak.</p>
     </section>
   </template>

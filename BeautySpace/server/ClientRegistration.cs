@@ -39,11 +39,10 @@ static class ClientRegistration
         var hash = hasher.HashPassword(account, form.Password);
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         await AdminData.LockAsync(db, "beautyspace:accounts", ct);
-        var settings = await AdminData.SettingsAsync(db, ct);
-        var protectedEmail = cipher.Seal(email, settings.EncryptionAlgorithm, "users.email");
-        var protectedFirst = cipher.Seal(first, settings.EncryptionAlgorithm, "clients.first_name");
-        var protectedLast = cipher.Seal(last, settings.EncryptionAlgorithm, "clients.last_name");
-        var protectedPhone = cipher.Seal(phone, settings.EncryptionAlgorithm, "clients.phone");
+        var protectedEmail = cipher.Seal(email, "users.email");
+        var protectedFirst = cipher.Seal(first, "clients.first_name");
+        var protectedLast = cipher.Seal(last, "clients.last_name");
+        var protectedPhone = cipher.Seal(phone, "clients.phone");
         try
         {
             var id = await db.CallAsync("""

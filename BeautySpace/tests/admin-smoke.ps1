@@ -25,10 +25,10 @@ Request GET $finance $director $null 200 | Out-Null
 
 $settings = Request GET '/admin/settings' $admin $null
 $original = $settings | ConvertTo-Json | ConvertFrom-Json
-$settings.encryptionAlgorithm = 'AES-128-GCM'
 $settings.archiveAfterDays = 1
 Request PUT '/admin/settings' $admin $settings 204
-Request POST '/admin/security/protect' $admin $null | Out-Null
+Request POST '/admin/security/protect' $admin $null 404
+if ($settings.PSObject.Properties.Name -contains 'encryptionAlgorithm') { throw 'Encryption must not be configurable.' }
 $contacts = Request GET '/admin/security' $admin $null
 if ($contacts.total -lt 19 -or $contacts.total -ne $contacts.protected) { throw 'Personal data is not all encrypted.' }
 $publicMasters = @(Request GET '/catalog/masters' $client $null)

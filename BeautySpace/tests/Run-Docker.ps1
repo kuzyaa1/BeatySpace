@@ -43,6 +43,7 @@ try {
         Native sqlcmd @('-S',"127.0.0.1,$SqlPort",'-U','beautyspace_app','-C','-b','-d',$Database,'-f','65001','-i','tests/sql-unit.sql')
     }
     Stage 'Client registration' { & ./tests/registration.ps1 -BaseUrl $baseUrl -ExpectedDatabase $Database -ServerInstance "127.0.0.1,$SqlPort" -SqlUser beautyspace_app }
+    Stage 'Automatic encryption' { & ./tests/encryption.ps1 -BaseUrl $baseUrl -ExpectedDatabase $Database }
     Stage 'Business CRUD' { & ./tests/smoke.ps1 -BaseUrl $baseUrl }
     Stage 'Roles' { & ./tests/roles-smoke.ps1 -BaseUrl $baseUrl -ExpectedDatabase $Database }
     Stage 'Shifts and analytics' { & ./tests/extended.ps1 -BaseUrl $baseUrl }

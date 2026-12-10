@@ -44,7 +44,7 @@ static class AdminArchive
             var contents = new ArchiveSnapshot(row.Id, row.Date, row.Status,
                 cipher.DisplayName(row.ClientFirst, row.ClientLast, "clients"),
                 cipher.DisplayName(row.MasterFirst, row.MasterLast, "masters"), row.Services, row.TotalPrice, row.CreatedAt);
-            var snapshot = cipher.Seal(JsonSerializer.Serialize(contents), settings.EncryptionAlgorithm, "archive:" + row.Id);
+            var snapshot = cipher.Seal(JsonSerializer.Serialize(contents), "archive:" + row.Id);
             await db.Database.ExecuteSqlInterpolatedAsync($"""
                 INSERT INTO admin.ArchivedAppointments (appointment_id,payload) VALUES ({row.Id},{snapshot})
                 """, ct);

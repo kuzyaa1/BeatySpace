@@ -79,6 +79,7 @@ try {
         -RedirectStandardOutput (Join-Path $qa 'api.log') -RedirectStandardError (Join-Path $qa 'api-error.log')
     Wait-Url "$coreUrl/api/health"
     Stage 'Client registration' { & ./tests/registration.ps1 -BaseUrl $coreUrl -ExpectedDatabase $Database -ServerInstance $ServerInstance }
+    Stage 'Automatic encryption' { & ./tests/encryption.ps1 -BaseUrl $coreUrl -ExpectedDatabase $Database }
     Stage 'Business integration' { & ./tests/smoke.ps1 -BaseUrl $coreUrl }
     Stage 'RBAC' { & ./tests/roles-smoke.ps1 -BaseUrl $coreUrl -ExpectedDatabase $Database }
     Stage 'Schedules and analytics' { & ./tests/extended.ps1 -BaseUrl $coreUrl }

@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 static class AdminPanel
@@ -20,7 +19,6 @@ static class AdminPanel
         admin.MapPut("/settings", SaveSettings);
         admin.MapGet("/audit", Audit);
         admin.MapGet("/security", ContactCounts);
-        admin.MapPost("/security/protect", ProtectContacts);
         admin.MapGet("/database", async (SalonDb db, CancellationToken ct) =>
             await db.Database.SqlQuery<DatabaseState>($"""
                 SELECT CAST(DATABASEPROPERTYEX(DB_NAME(),'Status') AS nvarchar(40)) AS "State",
@@ -47,13 +45,13 @@ static class AdminPanel
     private static async Task<IResult> SaveSettings(AdminSettings form, ClaimsPrincipal actor, SalonDb db, CancellationToken ct)
     {
         if (form.BackupHour is < 0 or > 23 || form.RetentionDays is < 1 or > 365
-            || form.ArchiveAfterDays is < 1 or > 3650 || !AdminCipher.IsSupported(form.EncryptionAlgorithm))
-            return Results.BadRequest(new { message = "Проверьте час запуска, сроки хранения и алгоритм защиты." });
+            || form.ArchiveAfterDays is < 1 or > 3650)
+            return Results.BadRequest(new { message = "Проверьте час запуска и сроки хранения." });
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         await db.Database.ExecuteSqlInterpolatedAsync($"""
             UPDATE admin.Settings SET backup_enabled={form.BackupEnabled}, backup_hour={form.BackupHour},
                 retention_days={form.RetentionDays}, archive_enabled={form.ArchiveEnabled},
-                archive_after_days={form.ArchiveAfterDays}, encryption_algorithm={form.EncryptionAlgorithm}
+                archive_after_days={form.ArchiveAfterDays}
             WHERE setting_id=1
             """, ct);
         await AdminData.AuditAsync(db, Accounts.UserId(actor), "admin.Settings", 1, "SETTINGS_UPDATED", form, ct);
@@ -77,61 +75,15 @@ static class AdminPanel
         return Results.Ok(new { rows = rows.Take(50), hasMore = rows.Count > 50 });
     }
 
-    private const string ProtectedFieldsSql = """
-        SELECT user_id AS "Id", email AS "Value", N'users.email' AS "Field" FROM Users
-        UNION ALL
-        SELECT c.client_id, v.[value], CONCAT(N'clients.', v.field)
-        FROM Clients c CROSS APPLY (VALUES
-            (N'phone', c.phone), (N'first_name', c.first_name), (N'last_name', c.last_name), (N'middle_name', c.middle_name)
-        ) v(field, [value]) WHERE v.[value] IS NOT NULL
-        UNION ALL
-        SELECT m.master_id, v.[value], CONCAT(N'masters.', v.field)
-        FROM Masters m CROSS APPLY (VALUES
-            (N'phone', m.phone), (N'first_name', m.first_name), (N'last_name', m.last_name), (N'middle_name', m.middle_name)
-        ) v(field, [value]) WHERE v.[value] IS NOT NULL
-        """;
-
     private static Task<SecurityCounts> ContactCounts(SalonDb db, CancellationToken ct) =>
         db.Database.SqlQueryRaw<SecurityCounts>($"""
             SELECT COUNT(*) AS "Total", COALESCE(SUM(CASE WHEN c.[Value] LIKE N'enc:v1:%' THEN 1 ELSE 0 END),0) AS "Protected"
-            FROM ({ProtectedFieldsSql}) c
+            FROM ({PersonalDataProtection.ProtectedFieldsSql}) c
             """).SingleAsync(ct);
-
-    private static async Task<IResult> ProtectContacts(ClaimsPrincipal actor, SalonDb db, AdminCipher cipher, CancellationToken ct)
-    {
-        await using var tx = await db.Database.BeginTransactionAsync(ct);
-        await AdminData.LockAsync(db, "beautyspace:accounts", ct);
-        var settings = await AdminData.SettingsAsync(db, ct);
-        var rows = await db.Database.SqlQueryRaw<ContactRow>(ProtectedFieldsSql).ToListAsync(ct);
-        foreach (var row in rows)
-        {
-            var value = cipher.Seal(cipher.Open(row.Value, row.Field), settings.EncryptionAlgorithm, row.Field);
-            var update = row.Field switch
-            {
-                "users.email" => "UPDATE Users SET email=@value WHERE user_id=@id",
-                "clients.phone" => "UPDATE Clients SET phone=@value WHERE client_id=@id",
-                "clients.first_name" => "UPDATE Clients SET first_name=@value WHERE client_id=@id",
-                "clients.last_name" => "UPDATE Clients SET last_name=@value WHERE client_id=@id",
-                "clients.middle_name" => "UPDATE Clients SET middle_name=@value WHERE client_id=@id",
-                "masters.phone" => "UPDATE Masters SET phone=@value WHERE master_id=@id",
-                "masters.first_name" => "UPDATE Masters SET first_name=@value WHERE master_id=@id",
-                "masters.last_name" => "UPDATE Masters SET last_name=@value WHERE master_id=@id",
-                "masters.middle_name" => "UPDATE Masters SET middle_name=@value WHERE master_id=@id",
-                _ => throw new InvalidOperationException("Unexpected protected field.")
-            };
-            await db.Database.ExecuteSqlRawAsync(update,
-                new object[] { new SqlParameter("@value", value), new SqlParameter("@id", row.Id) }, ct);
-        }
-        await AdminData.AuditAsync(db, Accounts.UserId(actor), "admin.security", 0, "CONTACTS_PROTECTED",
-            new { Count = rows.Count, settings.EncryptionAlgorithm }, ct);
-        await tx.CommitAsync(ct);
-        return Results.Ok(new { count = rows.Count });
-    }
 
     public sealed record OverviewRow(string Database, string Edition, int Tables, int Backups, int Archived);
     public sealed record AuditRow(int Id, DateTimeOffset EventDate, string Actor, string Entity, int EntityId,
         string Action, string? OldValue, string? NewValue);
     public sealed record SecurityCounts(int Total, int Protected);
-    public sealed record ContactRow(int Id, string Value, string Field);
     public sealed record DatabaseState(string State, decimal SizeMb, int Procedures, int Functions, int Triggers, DateTimeOffset? LastChecked);
 }

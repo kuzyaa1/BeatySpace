@@ -29,6 +29,7 @@ if (builder.Configuration["DataProtection:KeyDirectory"] is { Length: > 0 } keyD
 }
 builder.Services.AddSingleton<AdminCipher>();
 builder.Services.AddSingleton<AdminBackups>();
+builder.Services.AddHostedService<PersonalDataProtection>();
 builder.Services.AddHostedService<AdminMaintenance>();
 builder.Services.AddHttpClient<AnalyticsClient>(client =>
 {
